@@ -22,6 +22,13 @@ function taskReducer(state, action) {
         tasks: [action.payload, ...state.tasks],
       }
     }
+    case 'UPDATE_TASK_PRIORITY': {
+      const { id, priority } = action.payload
+      const updated = state.tasks.map((task) =>
+        task.id === id ? { ...task, priority } : task,
+      )
+      return { ...state, tasks: updated }
+    }
     case 'TOGGLE_TASK_COMPLETE': {
       const updated = state.tasks.map((task) =>
         task.id === action.payload
@@ -32,6 +39,7 @@ function taskReducer(state, action) {
     }
     case 'DELETE_TASK': {
       const remaining = state.tasks.filter((task) => task.id !== action.payload)
+      
       return { ...state, tasks: remaining }
     }
     case 'UPDATE_TASK_TIME': {

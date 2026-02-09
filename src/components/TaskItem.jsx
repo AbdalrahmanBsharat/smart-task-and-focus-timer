@@ -6,6 +6,29 @@ import Timer from './Timer.jsx'
 // - callbacks for toggling completion and deleting
 // - a callback for when the timer reports updated focused time
 function TaskItem({ task, onToggleComplete, onDelete, onTimeChange }) {
+  // Priority badge styling based on priority level
+  const getPriorityClass = (priority) => {
+    switch (priority) {
+      case 'high':
+        return 'priority-badge priority-high'
+      case 'low':
+        return 'priority-badge priority-low'
+      default:
+        return 'priority-badge priority-medium'
+    }
+  }
+
+  const getPriorityLabel = (priority) => {
+    switch (priority) {
+      case 'high':
+        return 'High'
+      case 'low':
+        return 'Low'
+      default:
+        return 'Medium'
+    }
+  }
+
   return (
     <li className="task-item">
       <label className="task-item-main">
@@ -14,6 +37,12 @@ function TaskItem({ task, onToggleComplete, onDelete, onTimeChange }) {
           checked={task.completed}
           onChange={() => onToggleComplete(task.id)}
         />
+        <span
+          className={getPriorityClass(task.priority || 'medium')}
+          title={`Priority: ${getPriorityLabel(task.priority || 'medium')}`}
+        >
+          {getPriorityLabel(task.priority || 'medium')}
+        </span>
         <span className={task.completed ? 'task-title completed' : 'task-title'}>
           {task.title}
         </span>

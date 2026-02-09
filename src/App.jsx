@@ -1,5 +1,7 @@
 import TaskForm from './components/TaskForm.jsx'
 import TaskList from './components/TaskList.jsx'
+import StatsDashboard from './components/StatsDashboard.jsx'
+import ThemeToggle from './components/ThemeToggle.jsx'
 import { useTasks } from './context/TaskContext.jsx'
 import './App.css'
 
@@ -10,12 +12,13 @@ function App() {
   const { state, dispatch } = useTasks()
   const { tasks } = state
 
-  const handleAddTask = (title) => {
+  const handleAddTask = (title, priority = 'medium') => {
     const newTask = {
       id: crypto.randomUUID(), // unique id for React list keys and updates
       title,
       completed: false,
-      focusedSeconds: 0, // reserved for future timer phases
+      focusedSeconds: 0,
+      priority: priority || 'medium', // high, medium, low
     }
     dispatch({ type: 'ADD_TASK', payload: newTask })
   }
@@ -43,13 +46,21 @@ function App() {
   return (
     <div className="app-shell">
       <header className="app-header">
-        <h1 className="app-title">Smart Task &amp; Focus Timer</h1>
+        <div className="header-top">
+          <h1 className="app-title">Smart Task &amp; Focus Timer</h1>
+          <ThemeToggle />
+        </div>
         <p className="app-subtitle">
           Plan your tasks, then focus deeply on one at a time.
         </p>
       </header>
 
       <main>
+        <section className="panel stats-panel">
+          <h2 className="panel-title">📊 Statistics</h2>
+          <StatsDashboard />
+        </section>
+
         <section className="panel">
           <h2 className="panel-title">Add a Task</h2>
           <TaskForm onAddTask={handleAddTask} />
